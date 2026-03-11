@@ -31,6 +31,19 @@ git push origin main
 
 Railway créera une base PostgreSQL et configurera `DATABASE_URL`.
 
+> **Important** : pour que les migrations et fichiers statiques soient traités automatiquement, ajoutez un fichier `railway.json` à la racine du projet :
+>
+> ```json
+> {
+>   "scripts": {
+>     "postdeploy": "python manage.py migrate --noinput && python manage.py collectstatic --noinput"
+>   }
+> }
+> ```
+>
+> et un `runtime.txt` contenant `python-3.13` pour forcer la version de Python.
+
+
 ## 4. Configurer les variables d'environnement
 Dans le dashboard Railway, ajoutez :
 - `SECRET_KEY` : votre clé secrète
@@ -46,7 +59,7 @@ pip install -r requirements.txt
 gunicorn djangoproject.wsgi
 # migration automatique via `postdeploy` script
 ```
-
+> Si vous obtenez un **500 Server Error**, activez temporairement `DEBUG=True` dans votre variable d'environnement ou consultez les logs (`Logs` tab) pour voir la trace complète. Vérifiez également que les migrations se sont bien appliquées et que `python manage.py collectstatic` a créé le dossier `staticfiles`.
 Si nécessaire, ajoutez un script `postdeploy` dans `railway.json` :
 ```json
 {
