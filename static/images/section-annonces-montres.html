@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section Annonces Montres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #1a1d29;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .collection-section {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .annonces-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .promo-card {
+            background: linear-gradient(135deg, #2d3142 0%, #1f222e 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .promo-badge {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #00ffff 0%, #00ccff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .promo-subtitle {
+            font-size: 1.1rem;
+            color: #b0b3c1;
+            margin-bottom: 2rem;
+        }
+
+        .promo-cta {
+            display: inline-block;
+            background: #00ffff;
+            color: #1a1d29;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .promo-cta:hover {
+            background: #00ccff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .promo-image {
+            position: absolute;
+            right: 50px;
+            bottom: -20px;
+            width: 400px;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(-10deg);
+            }
+        }
+
+        .promo-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        .small-cards {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .small-card {
+            background: linear-gradient(135deg, #2d3142 0%, #1f222e 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s;
+            min-height: 250px;
+        }
+
+        .small-card:hover {
+            transform: translateX(-5px);
+        }
+
+        .small-card-content {
+            z-index: 2;
+        }
+
+        .small-card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .small-card-description {
+            font-size: 0.9rem;
+            color: #b0b3c1;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .small-card-cta {
+            display: inline-block;
+            background: transparent;
+            color: #00ffff;
+            padding: 0.8rem 1.8rem;
+            border: 2px solid #00ffff;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+
+        .small-card-cta:hover {
+            background: #00ffff;
+            color: #1a1d29;
+        }
+
+        .small-card-image {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            width: 180px;
+            height: auto;
+            opacity: 0.8;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        .small-card-image img {
+            width: 100%;
+            height: auto;
+            transform: rotate(-15deg);
+        }
+
+        .card-gold {
+            background: linear-gradient(135deg, #3d3526 0%, #2a2419 100%);
+        }
+
+        .card-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .card-gold .small-card-cta {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .card-gold .small-card-cta:hover {
+            background: #ffd700;
+            color: #1a1d29;
+        }
+
+        .card-blue {
+            background: linear-gradient(135deg, #263642 0%, #1a2530 100%);
+        }
+
+        .card-blue::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0, 150, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .card-blue .small-card-cta {
+            border-color: #0096ff;
+            color: #0096ff;
+        }
+
+        .card-blue .small-card-cta:hover {
+            background: #0096ff;
+            color: #1a1d29;
+        }
+
+        @media (max-width: 1024px) {
+            .annonces-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .promo-image {
+                width: 300px;
+                right: 20px;
+            }
+
+            .promo-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .promo-card {
+                padding: 2rem;
+            }
+
+            .promo-title {
+                font-size: 2rem;
+            }
+
+            .promo-image {
+                width: 200px;
+                right: 10px;
+                bottom: 10px;
+            }
+
+            .small-card {
+                padding: 1.5rem;
+            }
+
+            .small-card-image {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="collection-section">
+        <h2 class="section-title">Our Collection</h2>
+        
+        <div class="annonces-grid">
+            <!-- Grande carte promotion principale -->
+            <div class="promo-card">
+                <div class="promo-content">
+                    <div class="promo-badge">Black Friday Sales</div>
+                    <h3 class="promo-title">Up to<br>55% off</h3>
+                    <p class="promo-subtitle">Collection exclusive de montres de luxe en promotion limitée</p>
+                    <a href="#" class="promo-cta">Shop Now</a>
+                </div>
+                <div class="promo-image">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=600&fit=crop&auto=format" alt="Montre Premium">
+                </div>
+            </div>
+
+            <!-- Petites cartes -->
+            <div class="small-cards">
+                <div class="small-card card-gold">
+                    <div class="small-card-content">
+                        <h4 class="small-card-title">Cat Shoes</h4>
+                        <p class="small-card-description">Nouvelle collection de montres dorées édition limitée</p>
+                        <a href="#" class="small-card-cta">Shop Now</a>
+                    </div>
+                    <div class="small-card-image">
+                        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400&h=400&fit=crop&auto=format" alt="Montre Gold">
+                    </div>
+                </div>
+
+                <div class="small-card card-blue">
+                    <div class="small-card-content">
+                        <h4 class="small-card-title">Brand Shoes</h4>
+                        <p class="small-card-description">Montres sportives haute performance pour les aventuriers</p>
+                        <a href="#" class="small-card-cta">Explore</a>
+                    </div>
+                    <div class="small-card-image">
+                        <img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?w=400&h=400&fit=crop&auto=format" alt="Montre Sport">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

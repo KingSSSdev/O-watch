@@ -1,0 +1,464 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ montre.nom }} - O'watch{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+    <div class="detail-container">
+        <!-- Galerie d'images -->
+        <div class="product-gallery">
+            <div class="main-image">
+                <img src="{{ montre.image_principale.url }}" alt="{{ montre.nom }}" id="main-img">
+                
+                {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                    <div class="product-discount-badge">-{{ montre.pourcentage_reduction }}%</div>
+                {% endif %}
+            </div>
+            
+            <div class="thumbnails">
+                <img src="{{ montre.image_principale.url }}" alt="Image 1" class="thumb active" onclick="changeImage(this)">
+                {% if montre.image_2 %}
+                    <img src="{{ montre.image_2.url }}" alt="Image 2" class="thumb" onclick="changeImage(this)">
+                {% endif %}
+                {% if montre.image_3 %}
+                    <img src="{{ montre.image_3.url }}" alt="Image 3" class="thumb" onclick="changeImage(this)">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Informations produit -->
+        <div class="product-details">
+            <div class="breadcrumb">
+                <a href="{% url 'annonces:index' %}">Accueil</a> / 
+                <a href="{% url 'montres:liste' %}">Collection</a> / 
+                <a href="{% url 'montres:categorie' montre.categorie.slug %}">{{ montre.categorie.nom }}</a> / 
+                <span>{{ montre.nom }}</span>
+            </div>
+
+            {% if montre.statut != 'normal' %}
+            <div class="status-badge badge-{{ montre.statut }}">
+                {{ montre.get_badge_display }}
+            </div>
+            {% endif %}
+
+            <h1 class="product-title">{{ montre.marque }} {{ montre.nom }}</h1>
+            <p class="product-ref">Réf: {{ montre.reference }}</p>
+
+            <div class="product-pricing">
+                {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                    <span class="price-old-large">{{ montre.prix_barre }}€</span>
+                    <span class="price-current-large">{{ montre.prix }}€</span>
+                    <span class="savings">Économisez {{ montre.prix_barre|floatformat:2|add:"-"|add:montre.prix|floatformat:2 }}€</span>
+                {% else %}
+                    <span class="price-current-large">{{ montre.prix }}€</span>
+                {% endif %}
+            </div>
+
+            <div class="product-stock">
+                {% if montre.en_stock %}
+                    <span class="in-stock">✓ En stock ({{ montre.stock }} disponible{{ montre.stock|pluralize }})</span>
+                {% else %}
+                    <span class="out-stock">✗ Rupture de stock</span>
+                {% endif %}
+            </div>
+
+            <!-- Couleurs disponibles -->
+            {% if montre.couleurs.all %}
+            <div class="product-colors">
+                <h3>Couleurs disponibles :</h3>
+                <div class="color-options">
+                    {% for couleur in montre.couleurs.all %}
+                    <div class="color-option" style="background: {{ couleur.code_hex }};" title="{{ couleur.nom }}"></div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="product-description">
+                <h3>Description</h3>
+                <p>{{ montre.description_longue|linebreaks }}</p>
+            </div>
+
+            <div class="product-specs">
+                <h3>Caractéristiques techniques</h3>
+                <table>
+                    <tr>
+                        <td><strong>Mouvement</strong></td>
+                        <td>{{ montre.get_mouvement_display }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Boîtier</strong></td>
+                        <td>{{ montre.matiere_boitier }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bracelet</strong></td>
+                        <td>{{ montre.matiere_bracelet }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diamètre</strong></td>
+                        <td>{{ montre.diametre }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Étanchéité</strong></td>
+                        <td>{{ montre.etancheite }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="product-actions">
+                {% if montre.en_stock %}
+                    <button class="btn-add-cart">Ajouter au panier</button>
+                {% else %}
+                    <button class="btn-notify" disabled>Me notifier quand disponible</button>
+                {% endif %}
+                <button class="btn-wishlist">♡ Ajouter aux favoris</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Montres similaires -->
+    {% if montres_similaires %}
+    <div class="similar-products">
+        <h2 class="section-title">Vous aimerez aussi</h2>
+        <div class="products-grid-small">
+            {% for similar in montres_similaires %}
+            <div class="product-card-small">
+                <div class="product-image-small">
+                    <img src="{{ similar.image_principale.url }}" alt="{{ similar.nom }}">
+                </div>
+                <h4>{{ similar.nom }}</h4>
+                <p class="price">{{ similar.prix }}€</p>
+                <a href="{% url 'montres:detail' similar.reference %}" class="btn-view">Voir</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+<style>
+.product-detail {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.detail-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+/* Galerie */
+.product-gallery {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.main-image {
+    position: relative;
+    background: #f5f5f5;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.main-image img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+}
+
+.product-discount-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #ef4444;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 1rem;
+}
+
+.thumb {
+    width: calc(33.33% - 0.66rem);
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.thumb:hover, .thumb.active {
+    border-color: #6366f1;
+}
+
+/* Détails */
+.breadcrumb {
+    color: #737373;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb a {
+    color: #737373;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: #6366f1;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.badge-nouveau { background: #10b981; }
+.badge-best_seller { background: #f59e0b; }
+.badge-edition_limitee { background: #8b5cf6; }
+.badge-promo { background: #ef4444; }
+
+.product-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.product-ref {
+    color: #737373;
+    margin-bottom: 2rem;
+}
+
+.product-pricing {
+    margin-bottom: 2rem;
+}
+
+.price-old-large {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.price-current-large {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #6366f1;
+    display: block;
+}
+
+.savings {
+    color: #10b981;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.product-stock {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f0fdf4;
+}
+
+.in-stock {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.out-stock {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.product-colors {
+    margin-bottom: 2rem;
+}
+
+.product-colors h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.color-options {
+    display: flex;
+    gap: 1rem;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e5e5e5;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+    border-color: #6366f1;
+}
+
+.product-description, .product-specs {
+    margin-bottom: 2rem;
+}
+
+.product-description h3, .product-specs h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.product-specs table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-specs table tr {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.product-specs table td {
+    padding: 1rem 0;
+}
+
+.product-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-add-cart, .btn-notify {
+    flex: 2;
+    padding: 1.2rem 2rem;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-add-cart:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.btn-wishlist {
+    flex: 1;
+    padding: 1.2rem 2rem;
+    background: white;
+    color: #6366f1;
+    border: 2px solid #6366f1;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-wishlist:hover {
+    background: #6366f1;
+    color: white;
+}
+
+/* Produits similaires */
+.similar-products {
+    margin-top: 4rem;
+}
+
+.products-grid-small {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.product-card-small {
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.product-card-small:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-image-small {
+    height: 200px;
+    margin-bottom: 1rem;
+}
+
+.product-image-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card-small h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-small .price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 1rem;
+}
+
+.btn-view {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background: #6366f1;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .detail-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-gallery {
+        position: static;
+    }
+    
+    .products-grid-small {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+
+<script>
+function changeImage(element) {
+    document.getElementById('main-img').src = element.src;
+    document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+    element.classList.add('active');
+}
+</script>
+{% endblock %}

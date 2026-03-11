@@ -1,0 +1,521 @@
+{% load static %}
+<!DOCTYPE HTML>
+<HTML lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'watch - L'art de reinventé le temps</title>
+    <link rel="preconnect" href="HTTPS://fonts.googleapis.com">
+    <link rel="preconnect" href="HTTPS://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="HTTPS://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'CSS/index.CSS' %}">
+    <link rel="stylesheet" href="{% static 'CSS/montres-card.CSS' %}">
+    <link rel="stylesheet" href="{% static 'CSS/Responsivite.CSS' %}">
+</head>
+<body>
+    <header class="mon-header">
+        <nav class="nav-bar">
+            <div class="Responsive-nav">
+                <button class="burger-menu" aria-label="Toggle menu">
+                    <span></span>
+                    <span id="minus"></span>
+                    <span></span>
+                </button>
+                <div class="search">
+                    <input type="text" class="search-input" placeholder="Rechercher une montre...">
+                    <button class="search-btn">
+                        <SVG width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </SVG>
+                    </button>
+                </div>
+                <a class="logo" href="#">
+                    <img src="{% static 'images/logo_heroe.png' %}" alt="" class="image-logo">
+                    <p class="logo-titre">L'art de réeinventé le temps</p>
+                </a>
+                <!-- Menu burger button -->
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#" class="login-button">
+                            <i class="fas fa-user-circle"></i>
+                            Se connecter
+                        </a>
+                    </li>
+                    <li class="nav-item"><a href="#">Accueil</a></li>
+                    <li class="nav-item">
+                        <div class="menu-collection">
+                            <label class="collection-title">
+                                Collection <i class="fa-solid fa-angle-down"></i>
+                            </label>
+                            <ul class="menu-list">
+                                <li>Montres sport</li>
+                                <li>Montres luxe</li>
+                                <li>Montres classiques</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="#">À propos</a></li>
+                    <li class="nav-item"><a href="#">Contact</a></li>
+                </ul>
+                <div class="cart-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <!-- exemple de chariot -->
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    <span class="cart-count">0</span>
+</div>
+            </div>
+        </nav>
+        <div class="hero">
+            <div class="hero-texte">
+                <h1>L'élégance à votre poignet</h1>
+                <p>L'art de redefinir le temps de controller son temps de la plus belle de manière possible pour des personnes de qualités</p>
+                <a href="#" class="cta-button">Découvrir</a>
+            </div>
+            <div class="hero-images">
+                <div class="carousel-circle" id="carousel-circle">
+                    {% for image in Hero %}
+                    <div class="image-wrapper" data-index="{{ forloop.counter0 }}">
+                        <img src="{{ image.image.url }}" alt="{{ image.titre_imageHero }}">
+                    </div>
+                    {%empty%}
+                    <div class="image-wrapper" data-index="0">
+                        <img src="../static/images/Montre1-removebg-preview.png" alt="Image 1">
+                    </div>
+                    <div class="image-wrapper" data-index="1">
+                        <img src="../static/images/Montre2-removebg-preview.png" alt="Image 2">
+                    </div>
+                    <div class="image-wrapper" data-index="2">
+                        <img src="../static/images/Montre3-removebg-preview.png" alt="Image 3">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="annonces">
+        <div class="banner-carousel">
+            <div class="carousel-container" id="carousel-container">
+                <!-- Slide 1 -->
+                 <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                    <div class="banner-slide">
+                        <img src="../static/images/image nerf grok.jpeg" alt="Montre Femme">
+                        <div class="banner-content">
+                            <div class="banner-badge">Vente Flash</div>
+                            <h3 class="banner-title">Collection Premium<br>-50% Aujourd'hui</h3>
+                            <p class="banner-description">Découvrez notre sélection exclusive de montres de luxe à prix réduits. Offre limitée dans le temps.</p>
+                            <a href="#" class="banner-cta">Acheter Maintenant</a>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Slide 2 -->
+                 <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                    <div class="banner-slide">
+                        <img src="../static/images/714nXcV9mUL._SX855_.jpg" alt="Montre Femme">
+                        <div class="banner-content">
+                            <div class="banner-badge">Nouveauté</div>
+                            <h3 class="banner-title">Montres Sport<br>Edition 2026</h3>
+                            <p class="banner-description">Performance et style réunis dans notre nouvelle collection sportive. Étanchéité garantie 300m.</p>
+                            <a href="#" class="banner-cta">Découvrir</a>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Slide 3 -->
+                <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                    <div class="banner-slide">
+                        <img src="../static/images/plp-merchandize-pdp-carrera-date-WBN231D.BA0001-valentinesday.webp" alt="Montre Femme">
+                        <div class="banner-content">
+                            <div class="banner-badge">Édition Limitée</div>
+                            <h3 class="banner-title">Automatiques<br>Suisses</h3>
+                            <p class="banner-description">Mouvement automatique manufacture avec réserve de marche 72h. Seulement 500 exemplaires.</p>
+                            <a href="#" class="banner-cta">Voir la Collection</a>
+                        </div>
+                    </div>
+                </a>
+                <!-- Slide 5 -->
+                <a href="http://" target="_blank" rel="noopener noreferrer"class="lien-slide" >
+                    <div class="banner-slide">
+                        <img src="HTTPS://images.unsplash.com/photo-1526045431048-f857369baa09?w=1920&h=800&fit=crop" alt="Montre Automatique">
+                        <div class="banner-content">
+                            <div class="banner-badge">Best Seller</div>
+                            <h3 class="banner-title">Collection<br>Féminine</h3>
+                            <p class="banner-description">Élégance et sophistication pour sublimer votre poignet. Cristaux Swarovski et finitions or rose.</p>
+                            <a href="#" class="banner-cta">Explorer</a>
+                        </div>
+                    </div>
+                </a>
+                <!-- Slide 6 -->
+                <a href="http://" target="_blank" rel="noopener noreferrer" class="lien-slide">
+                    <div class="banner-slide">
+                        <img src="../static/images/42b141bfceea67484f5224d36a8197fe.jpg" alt="Montre Femme">
+                        <div class="banner-content">
+                            <div class="banner-badge">Best Seller</div>
+                            <h3 class="banner-title">Collection<br>Féminine</h3>
+                            <p class="banner-description">Élégance et sophistication pour sublimer votre poignet. Cristaux Swarovski et finitions or rose.</p>
+                            <a href="#" class="banner-cta">Explorer</a>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Flèches de navigation -->
+            <button class="carousel-arrow prev" onclick="moveSlide(-1)">‹</button>
+            <button class="carousel-arrow next" onclick="moveSlide(1)">›</button>
+
+            <!-- Points de navigation -->
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+    </section>
+    <section class="Categories">
+        <h1 class="section-titre collection">Notre Collection</h1>
+        <div class="quick-links">
+            {% for categorie in categories %}
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="{{ categorie.image.url }}" alt="{{ categorie.nom }}">
+                    </div>
+                    <a href="{% url 'montres:categorie' categorie.slug %}">{{ categorie.nom }}</a>
+                </div>
+            {% empty %}
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/BENYAR by Montre Homme Chronographe Etanche Lumineuses Date Grand Cadran Classique Mode Affaires Analogique Quartz Montres Cadeau élégant pour Hommes (1).jfif" alt="">
+                    </div>
+                    <a href="#">Montres Homme</a>
+                </div> 
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/Michael Kors Women's Quartz Stainless Steel….jfif" alt="">
+                    </div>
+                    <a href="#">Montres Femme</a>
+                </div>
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/bestseller.jpeg" alt="">
+                    </div>
+                    <a href="#">Montres Unisexe</a>
+                </div>
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/SBT8010.BT0020_000913.webp" alt="">
+                    </div>
+                    <a href="#">Montres Connectées</a>
+                </div>
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/téléchargement.jpeg" alt="">
+                    </div>
+                    <a href="#">Montres Sport & Aventure</a>
+                </div>
+                <div class="envelope-card">
+                    <div class="quick-link-card">
+                        <img src="../static/images/CBS221A.BA0048_0913.webp" alt="">
+                    </div>
+                    <a href="#">Montres Classique</a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- SECTION MONTRES ou les montres apparaissent -->
+<section class="montres-section">
+    <h2 class="section-titre">Nos Montres</h2>
+    <p class="section-subtitle">Découvrez notre sélection exclusive</p>
+    
+    <div class="montres-grid">
+        {% for montre in montres %}
+        <div class="montre-card">
+            <div class="montre-image">
+                <img src="{{ montre.image_principale.url }}" alt="{{ montre.nom }}">
+                
+                <!-- Badge selon le statut -->
+                {% if montre.statut == 'nouveau' %}
+                    <div class="badge-montre badge-nouveau">Nouveau</div>
+                {% elif montre.statut == 'best_seller' %}
+                    <div class="badge-montre badge-best">Best Seller</div>
+                {% elif montre.statut == 'edition_limitee' %}
+                    <div class="badge-montre badge-limite">Édition Limitée</div>
+                {% elif montre.statut == 'promo' %}
+                    <div class="badge-montre badge-promo">Promo</div>
+                {% endif %}
+
+                <!-- Badge réduction -->
+                {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                    <div class="badge-reduction">-{{ montre.pourcentage_reduction }}%</div>
+                {% endif %}
+            </div>
+
+            <div class="montre-info">
+                <div class="montre-categorie">{{ montre.categorie.nom }}</div>
+                <h3 class="montre-nom">{{ montre.nom }}</h3>
+                <p class="montre-description">{{ montre.description_courte|truncatewords:10 }}</p>
+                
+                <div class="montre-footer">
+                    <div class="montre-prix">
+                        {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                            <span class="prix-barre">{{ montre.prix_barre }} FCFA</span>
+                            <span class="prix-actuel">{{ montre.prix }} FCFA</span>
+                        {% else %}
+                            <span class="prix-actuel">{{ montre.prix }} FCFA</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'montres:detail' montre.reference %}" class="btn-voir">Voir</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="no-montres">
+            <p>Aucune montre disponible pour le moment.</p>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="voir-plus">
+        <a href="{% url 'montres:liste' %}" class="btn-voir-plus">Voir toute la collection</a>
+    </div>
+</section>
+    <!-- Notre engagement  Section -->
+    <section class="engagement-section">
+        <div class="engagement-container">
+            <div class="apropos">
+                <h1 class="section-titre">Notre Engagement</h1>
+                <p class="section-subtitle">
+                    Chez O'watch, chaque montre est sélectionnée avec passion et expertise. Nous nous engageons à vous offrir des pièces authentiques, élégantes et durables qui transcendent le temps. Votre satisfaction est notre priorité absolue.
+                </p>
+            </div>
+        </div>
+        <div class="values-section">
+                <div class="value-content">
+                    <span class="value-number">01</span>
+                    <h3>Passion Horlogère</h3>
+                    <p>
+                        L'horlogerie est un art millénaire que nous célébrons chaque jour. 
+                        Notre amour pour les montres guide chacune de nos décisions et se 
+                        reflète dans la qualité de notre service.
+                    </p>
+                </div>
+                <div class="value-content">
+                    <span class="value-number">02</span>
+                    <h3>Accompagnement Personnalisé</h3>
+                    <p>
+                        Du conseil à l'achat jusqu'au service après-vente, notre équipe 
+                        vous accompagne à chaque étape. Trouvez la montre qui vous ressemble 
+                        avec l'aide de nos experts.
+                    </p>
+                </div>
+                <div class="value-content">
+                    <span class="value-number">03</span>
+                    <h3>Confiance & Transparence</h3>
+                    <p>
+                        Nous croyons en une relation de confiance avec nos clients. 
+                        Prix clairs, produits authentiques, conditions transparentes : 
+                        votre sérénité est notre priorité.
+                    </p>
+                </div>
+        </div>
+    </div>
+</section>
+    <!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="newsletter-container">
+        <div class="newsletter-content">
+            <div class="newsletter-left">
+                <div class="newsletter-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="newsletter-text">
+                    <h2 class="newsletter-title">Restez Informé</h2>
+                    <p class="newsletter-subtitle">Inscrivez-vous à notre newsletter pour recevoir nos offres exclusives et découvrir en avant-première nos nouvelles collections.</p>
+                </div>
+            </div>
+            <div class="newsletter-right">
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Votre adresse email" required>
+                    <button type="submit" class="newsletter-btn">S'inscrire</button>
+                </form>
+                <p class="newsletter-privacy">En vous inscrivant, vous acceptez notre <a href="#">politique de confidentialité</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Premium -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Colonne 1 : À propos -->
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="{% static 'images/officiel_logo-removebg-preview.png' %}" alt="O'watch Logo" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Depuis 2018, O'watch incarne l'excellence horlogère. Chaque pièce de notre collection est sélectionnée avec passion pour vous offrir le meilleur de la haute horlogerie.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Navigation -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Notre Collection</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Homme</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Femme</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Connectées</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Service Client -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Service Client</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nous Contacter</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Suivi de Commande</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Livraison & Retours</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Guide des Tailles</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Garantie & SAV</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 : Informations Légales -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Informations</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> À Propos de Nous</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Notre Histoire</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mentions Légales</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> CGV</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Politique de Confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Gestion des Cookies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 5 : Contact -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contactez-nous</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Adresse</strong>
+                                <p>123 Avenue de l'Horlogerie<br>75008 Paris, France</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <p>+33 1 23 45 67 89</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>contact@owatch.fr</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horaires</strong>
+                                <p>Lun - Sam : 10h - 19h<br>Dim : Fermé</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Middle : Paiements et Certifications -->
+    <div class="footer-middle">
+        <div class="footer-container">
+            <div class="footer-certifications">
+                <div class="certification-item">
+                    <h5>Paiement Sécurisé</h5>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-apple-pay"></i>
+                    </div>
+                </div>
+                <div class="certification-item">
+                    <h5>Livraison</h5>
+                    <div class="shipping-partners">
+                        <span>DHL</span>
+                        <span>Chronopost</span>
+                        <span>UPS</span>
+                    </div>
+                </div>
+                <div class="certification-item">
+                    <h5>Garanties</h5>
+                    <div class="guarantees">
+                        <div class="guarantee-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Authentique</span>
+                        </div>
+                        <div class="guarantee-badge">
+                            <i class="fas fa-lock"></i>
+                            <span>Paiement Sécurisé</span>
+                        </div>
+                        <div class="guarantee-badge">
+                            <i class="fas fa-undo"></i>
+                            <span>Retour 30 Jours</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom : Copyright -->
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <div class="footer-bottom-content">
+                <p class="copyright">&copy; 2026 O'watch. Tous droits réservés. Conçu par Scalethink.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Plan du Site</a>
+                    <span class="separator">|</span>
+                    <a href="#">Accessibilité</a>
+                    <span class="separator">|</span>
+                    <a href="#">Recrutement</a>
+                    <span class="separator">|</span>
+                    <a href="#">Partenaires</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+    
+</body>
+<script src="{% static 'JS/index.JS' %}"></script>
+</HTML>

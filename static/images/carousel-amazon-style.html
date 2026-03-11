@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carousel Amazon Style - Annonces Montres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f5f5;
+        }
+
+        .banner-carousel {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            background: #232f3e;
+        }
+
+        .carousel-container {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            height: 100%;
+        }
+
+        .banner-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .banner-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .banner-content {
+            position: absolute;
+            left: 8%;
+            max-width: 600px;
+            color: white;
+            z-index: 2;
+            animation: slideInLeft 0.8s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .banner-badge {
+            display: inline-block;
+            background: #ff9900;
+            color: #232f3e;
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .banner-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner-description {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .banner-cta {
+            display: inline-block;
+            background: #ff9900;
+            color: #232f3e;
+            padding: 1.2rem 3rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .banner-cta:hover {
+            background: #ffb84d;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 153, 0, 0.4);
+        }
+
+        /* Overlay gradient pour améliorer la lisibilité */
+        .banner-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        /* Navigation arrows */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 60px;
+            height: 100px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #232f3e;
+            font-size: 2rem;
+        }
+
+        .carousel-arrow:hover {
+            background: white;
+            color: #ff9900;
+        }
+
+        .carousel-arrow.prev {
+            left: 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .carousel-arrow.next {
+            right: 0;
+            border-radius: 8px 0 0 8px;
+        }
+
+        /* Navigation dots */
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: #ff9900;
+            width: 30px;
+            border-radius: 6px;
+            border-color: white;
+        }
+
+        /* Section en dessous du carousel */
+        .below-carousel {
+            max-width: 1400px;
+            margin: -80px auto 0;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .quick-link-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .quick-link-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #232f3e;
+        }
+
+        .quick-link-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .quick-link-card a {
+            color: #007185;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .quick-link-card a:hover {
+            color: #ff9900;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 1024px) {
+            .banner-carousel {
+                height: 500px;
+            }
+
+            .banner-title {
+                font-size: 3rem;
+            }
+
+            .banner-content {
+                left: 5%;
+                max-width: 500px;
+            }
+
+            .quick-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner-carousel {
+                height: 400px;
+            }
+
+            .banner-content {
+                left: 5%;
+                right: 5%;
+                max-width: none;
+            }
+
+            .banner-title {
+                font-size: 2rem;
+            }
+
+            .banner-description {
+                font-size: 1rem;
+            }
+
+            .banner-cta {
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            .carousel-arrow {
+                width: 40px;
+                height: 70px;
+                font-size: 1.5rem;
+            }
+
+            .quick-links {
+                grid-template-columns: 1fr;
+                margin-top: 2rem;
+            }
+
+            .below-carousel {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Carousel Principal -->
+    <div class="banner-carousel">
+        <div class="carousel-container" id="carousel-container">
+            <!-- Slide 1 -->
+            <div class="banner-slide">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1920&h=800&fit=crop" alt="Montre Premium">
+                <div class="banner-content">
+                    <div class="banner-badge">Vente Flash</div>
+                    <h1 class="banner-title">Collection Premium<br>-50% Aujourd'hui</h1>
+                    <p class="banner-description">Découvrez notre sélection exclusive de montres de luxe à prix réduits. Offre limitée dans le temps.</p>
+                    <a href="#" class="banner-cta">Acheter Maintenant</a>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="banner-slide">
+                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1920&h=800&fit=crop" alt="Montre Sport">
+                <div class="banner-content">
+                    <div class="banner-badge">Nouveauté</div>
+                    <h1 class="banner-title">Montres Sport<br>Edition 2026</h1>
+                    <p class="banner-description">Performance et style réunis dans notre nouvelle collection sportive. Étanchéité garantie 300m.</p>
+                    <a href="#" class="banner-cta">Découvrir</a>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="banner-slide">
+                <img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?w=1920&h=800&fit=crop" alt="Montre Automatique">
+                <div class="banner-content">
+                    <div class="banner-badge">Édition Limitée</div>
+                    <h1 class="banner-title">Automatiques<br>Suisses</h1>
+                    <p class="banner-description">Mouvement automatique manufacture avec réserve de marche 72h. Seulement 500 exemplaires.</p>
+                    <a href="#" class="banner-cta">Voir la Collection</a>
+                </div>
+            </div>
+
+            <!-- Slide 4 -->
+            <div class="banner-slide">
+                <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=1920&h=800&fit=crop" alt="Montre Femme">
+                <div class="banner-content">
+                    <div class="banner-badge">Best Seller</div>
+                    <h1 class="banner-title">Collection<br>Féminine</h1>
+                    <p class="banner-description">Élégance et sophistication pour sublimer votre poignet. Cristaux Swarovski et finitions or rose.</p>
+                    <a href="#" class="banner-cta">Explorer</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flèches de navigation -->
+        <button class="carousel-arrow prev" onclick="moveSlide(-1)">‹</button>
+        <button class="carousel-arrow next" onclick="moveSlide(1)">›</button>
+
+        <!-- Points de navigation -->
+        <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+
+    <!-- Section en dessous -->
+    <div class="below-carousel">
+        <div class="quick-links">
+            <div class="quick-link-card">
+                <h3>Montres Homme</h3>
+                <p>Découvrez notre collection masculine avec des designs audacieux et intemporels.</p>
+                <a href="#">Voir tout ›</a>
+            </div>
+            <div class="quick-link-card">
+                <h3>Montres Femme</h3>
+                <p>Élégance et raffinement dans chaque détail de nos créations féminines.</p>
+                <a href="#">Voir tout ›</a>
+            </div>
+            <div class="quick-link-card">
+                <h3>Montres Sport</h3>
+                <p>Performance et robustesse pour accompagner vos aventures sportives.</p>
+                <a href="#">Voir tout ›</a>
+            </div>
+            <div class="quick-link-card">
+                <h3>Montres Connectées</h3>
+                <p>Technologie et style fusionnent dans nos smartwatches dernière génération.</p>
+                <a href="#">Voir tout ›</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.banner-slide');
+        const totalSlides = slides.length;
+        const container = document.getElementById('carousel-container');
+        const dotsContainer = document.getElementById('carousel-dots');
+
+        // Créer les points de navigation
+        function createDots() {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Aller à une slide spécifique
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Déplacer le carousel
+        function moveSlide(direction) {
+            currentSlide += direction;
+            
+            // Boucle infinie
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateCarousel();
+        }
+
+        // Mettre à jour l'affichage
+        function updateCarousel() {
+            // Déplacer le container
+            const offset = -currentSlide * 100;
+            container.style.transform = `translateX(${offset}%)`;
+            
+            // Mettre à jour les dots
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto-play
+        function autoPlay() {
+            moveSlide(1);
+        }
+
+        // Navigation au clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') moveSlide(-1);
+            if (e.key === 'ArrowRight') moveSlide(1);
+        });
+
+        // Pause auto-play au survol
+        const carousel = document.querySelector('.banner-carousel');
+        let autoPlayInterval = setInterval(autoPlay, 5000);
+
+        carousel.addEventListener('mouseenter', () => {
+            clearInterval(autoPlayInterval);
+        });
+
+        carousel.addEventListener('mouseleave', () => {
+            autoPlayInterval = setInterval(autoPlay, 5000);
+        });
+
+        // Support tactile mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) moveSlide(1); // Swipe left
+            if (touchEndX > touchStartX + 50) moveSlide(-1); // Swipe right
+        }
+
+        // Initialiser
+        createDots();
+    </script>
+</body>
+</html>

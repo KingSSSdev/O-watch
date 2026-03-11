@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section Annonces - Montres</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial Black', 'Impact', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Style TITRAGE comme dans la photo */
+        .title-block {
+            text-align: center;
+            padding: 30px 20px;
+            background: #000;
+        }
+        
+        .main-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+        
+        .title-sub {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .title-compact {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #fff;
+            line-height: 1;
+            margin: 10px 0;
+            word-spacing: -10px;
+        }
+        
+        /* Section Annonces */
+        .section-title {
+            font-size: 3.8rem;
+            font-weight: 900;
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            text-align: center;
+            margin: 40px 0;
+            color: #fff;
+            word-spacing: -15px;
+        }
+        
+        /* Grille produit */
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            width: 280px;
+            background: #111;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 2px solid #333;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #222;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-brand {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            color: #ffcc00;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #fff;
+        }
+        
+        .price-old {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1rem;
+            margin-right: 10px;
+        }
+        
+        .discount {
+            background: #ff3333;
+            color: white;
+            padding: 3px 8px;
+            font-size: 0.9rem;
+            border-radius: 3px;
+            margin-left: 10px;
+            display: inline-block;
+        }
+        
+        /* Bannière promotion */
+        .promo-banner {
+            background: linear-gradient(45deg, #000, #222);
+            border: 3px solid #ffcc00;
+            margin: 50px 20px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .promo-title {
+            font-size: 2.8rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #ffcc00;
+            margin-bottom: 10px;
+            word-spacing: -10px;
+        }
+        
+        .promo-sub {
+            font-size: 2.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        .promo-off {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #fff;
+            background: #ff3333;
+            padding: 10px 30px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+        
+        /* Footer */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 40px 20px;
+            border-top: 2px solid #333;
+            margin-top: 40px;
+        }
+        
+        .footer-link {
+            color: #ffcc00;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 1.1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer-tagline {
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ffcc00;
+            padding: 30px;
+            word-spacing: -5px;
+        }
+        
+        /* Texte "collé" comme dans la photo */
+        .compact-text {
+            word-spacing: -15px;
+            letter-spacing: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="title-block">
+        <div class="main-title">TIMEPIECES</div>
+        <div class="title-sub">THEULTIMATE</div>
+        <div class="title-compact">WATCHPARADISE</div>
+    </div>
+    
+    <div class="section-title compact-text">OURANNOUNCEMENTS</div>
+    
+    <div class="products">
+        <div class="product-card">
+            <div class="product-img" style="background: #1a2b3c;"></div>
+            <div class="product-info">
+                <div class="product-brand">ROLEX</div>
+                <div class="product-name">SUBMARINER DATE</div>
+                <div class="product-price">
+                    <span class="price-old">12,500€</span>10,800€
+                    <span class="discount">-14%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img" style="background: #3c2b1a;"></div>
+            <div class="product-info">
+                <div class="product-brand">OMEGA</div>
+                <div class="product-name">SPEEDMASTER MOON</div>
+                <div class="product-price">
+                    <span class="price-old">6,800€</span>5,900€
+                    <span class="discount">-13%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-card">
+            <div class="product-img" style="background: #2a3c1b;"></div>
+            <div class="product-info">
+                <div class="product-brand">AUDEMARSPIGUET</div>
+                <div class="product-name">ROYAL OAK</div>
+                <div class="product-price">
+                    28,500€
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="promo-banner">
+        <div class="promo-title">BLACKFRIDAY SALES</div>
+        <div class="promo-sub">UPTO</div>
+        <div class="promo-off">55%OFF</div>
+        <div class="promo-sub">LUXURYWATCHES</div>
+    </div>
+    
+    <div class="footer-tagline compact-text">ELEVATEYOURSTYLEWITHWATCHES</div>
+    
+    <div class="footer-links">
+        <a href="#" class="footer-link">MENSWATCHES</a>
+        <a href="#" class="footer-link">BRANDWATCHES</a>
+        <a href="#" class="footer-link">ABOUTUS</a>
+    </div>
+</body>
+</html>

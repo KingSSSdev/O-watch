@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+
+# Env and virtual env
+venv/
+virtualnv/
+*.env
+
+# Django
+/staticfiles/
+/media/
+
+# IDE
+.vscode/
+.idea/
+
+# Railway config
+.railway/
+
+# Node
+node_modules/
