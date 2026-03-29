@@ -17,39 +17,82 @@
     <!-- HEADER -->
     <header class="mon-header">
         <nav class="nav-bar">
-            <div class="logo">
-                <img src="{% static 'images/logo.png' %}" alt="O'watch Logo" class="image-logo">
-                <h3 class="logo-titre">O'watch</h3>
-            </div>
             <div class="Responsive-nav">
-                <div class="search">
-                    <input type="text" class="search-input" placeholder="Rechercher une montre...">
-                    <button class="search-btn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
+                <div class="nav-left">
+                    <button class="burger-menu" aria-label="Toggle menu">
+                        <span></span>
+                        <span id="minus"></span>
+                        <span></span>
                     </button>
+                    <div class="search">
+                        <input type="text" class="search-input" placeholder="Rechercher une montre...">
+                        <button class="search-btn">
+                            <SVG width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </SVG>
+                        </button>
+                    </div>
                 </div>
+                <a class="logo" href="{% url 'annonces:index' %}">
+                    <img src="{% static 'images/logo_heroe.png' %}" alt="" class="image-logo">
+                    <p class="logo-titre">L'art de réeinventé le temps</p>
+                </a>
                 <!-- Menu burger button -->
-                <button class="burger-menu" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
                 <ul class="nav-list">
+                    <li class="nav-item small-screen">
+                        <a href="#" class="login-button">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Se connecter
+                        </a>
+                    </li>
                     <li class="nav-item"><a href="{% url 'annonces:index' %}">Accueil</a></li>
-                    <li class="nav-item"><a href="{% url 'montres:liste' %}">Collection</a></li>
+                    <li class="nav-item">
+                        <div class="menu-collection">
+                            <label class="collection-title">
+                                Collection <i class="fa-solid fa-angle-down"></i>
+                            </label>
+                            <ul class="menu-list">
+                                <li>Montres sport</li>
+                                <li>Montres luxe</li>
+                                <li>Montres classiques</li>
+                            </ul>
+                        </div>
+                    </li>
                     <li class="nav-item"><a href="#">À propos</a></li>
                     <li class="nav-item"><a href="#">Contact</a></li>
                 </ul>
-                <div class="cart-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <path d="M16 10a4 4 0 0 1-8 0"></path>
-                    </svg>
-                    <span class="cart-count">0</span>
+                <div class="nav-right">
+                    <div class="cart-icon">
+                        <a href="{% url 'panier:voir_panier' %}" style="text-decoration:none; color:black ;cursor:pointer;" >
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <!-- exemple de chariot -->
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span id="cart-count" class="cart-count">
+                                {% if panier %}
+                                    {{ panier.get_nombre_articles }}
+                                {% else %}
+                                    0
+                                {% endif %}
+                            </span>
+                        </a>
+                    </div>
+                    <div class="nav-item big-screen">
+                        <a href="#" class="login-button">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <p>Se connecter ou s'incrire</p>
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -63,106 +106,177 @@
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="footer-top">
-            <div class="footer-container">
-                <div class="footer-grid">
-                    <!-- Colonne 1 : À propos -->
-                    <div class="footer-column">
-                        <div class="footer-logo">
-                            <img src="{% static 'images/logo.png' %}" alt="O'watch Logo" class="footer-logo-img">
-                            <h3>O'watch</h3>
+    <div class="footer-top">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Colonne 1 : À propos -->
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <img src="{% static 'images/officiel_logo-removebg-preview.png' %}" alt="O'watch Logo" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Depuis 2018, O'watch incarne l'excellence horlogère. Chaque pièce de notre collection est sélectionnée avec passion pour vous offrir le meilleur de la haute horlogerie.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Pinterest">
+                            <i class="fab fa-pinterest-p"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 : Navigation -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Notre Collection</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Homme</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Femme</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Connectées</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 : Service Client -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Service Client</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Nous Contacter</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Suivi de Commande</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Livraison & Retours</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Guide des Tailles</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Garantie & SAV</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 : Informations Légales -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Informations</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> À Propos de Nous</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Notre Histoire</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Mentions Légales</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> CGV</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Politique de Confidentialité</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Gestion des Cookies</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 5 : Contact -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contactez-nous</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Adresse</strong>
+                                <p>123 Avenue de l'Horlogerie<br>75008 Paris, France</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Téléphone</strong>
+                                <p>+33 1 23 45 67 89</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>contact@owatch.fr</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horaires</strong>
+                                <p>Lun - Sam : 10h - 19h<br>Dim : Fermé</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Middle : Paiements et Certifications -->
+    <div class="footer-middle">
+        <div class="footer-container">
+            <div class="footer-certifications">
+                <div class="certification-item">
+                    <h5>Paiement Sécurisé</h5>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-apple-pay"></i>
+                    </div>
+                </div>
+                <div class="certification-item">
+                    <h5>Livraison</h5>
+                    <div class="shipping-partners">
+                        <span>DHL</span>
+                        <span>Chronopost</span>
+                        <span>UPS</span>
+                    </div>
+                </div>
+                <div class="certification-item">
+                    <h5>Garanties</h5>
+                    <div class="guarantees">
+                        <div class="guarantee-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>100% Authentique</span>
                         </div>
-                        <p class="footer-description">
-                            Depuis 2018, O'watch incarne l'excellence horlogère. Chaque pièce de notre collection est sélectionnée avec passion pour vous offrir le meilleur de la haute horlogerie.
-                        </p>
-                        <div class="footer-social">
-                            <a href="#" class="social-link" aria-label="Facebook">
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                            <a href="#" class="social-link" aria-label="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                            <a href="#" class="social-link" aria-label="YouTube">
-                                <i class="fab fa-youtube"></i>
-                            </a>
+                        <div class="guarantee-badge">
+                            <i class="fas fa-lock"></i>
+                            <span>Paiement Sécurisé</span>
                         </div>
-                    </div>
-
-                    <!-- Colonne 2 : Navigation -->
-                    <div class="footer-column">
-                        <h4 class="footer-heading">Navigation</h4>
-                        <ul class="footer-links">
-                            <li><a href="{% url 'annonces:index' %}"><i class="fas fa-chevron-right"></i> Accueil</a></li>
-                            <li><a href="{% url 'montres:liste' %}"><i class="fas fa-chevron-right"></i> Notre Collection</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Homme</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Montres Femme</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Nouveautés</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Colonne 3 : Service Client -->
-                    <div class="footer-column">
-                        <h4 class="footer-heading">Service Client</h4>
-                        <ul class="footer-links">
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Nous Contacter</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Suivi de Commande</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Livraison & Retours</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> Garantie & SAV</a></li>
-                            <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
-                        </ul>
-                    </div>
-
-                    <!-- Colonne 4 : Contact -->
-                    <div class="footer-column">
-                        <h4 class="footer-heading">Contactez-nous</h4>
-                        <ul class="footer-contact">
-                            <li>
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div>
-                                    <strong>Adresse</strong>
-                                    <p>123 Avenue de l'Horlogerie<br>75008 Paris, France</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fas fa-phone-alt"></i>
-                                <div>
-                                    <strong>Téléphone</strong>
-                                    <p>+33 1 23 45 67 89</p>
-                                </div>
-                            </li>
-                            <li>
-                                <i class="fas fa-envelope"></i>
-                                <div>
-                                    <strong>Email</strong>
-                                    <p>contact@owatch.fr</p>
-                                </div>
-                            </li>
-                        </ul>
+                        <div class="guarantee-badge">
+                            <i class="fas fa-undo"></i>
+                            <span>Retour 30 Jours</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Footer Bottom : Copyright -->
-        <div class="footer-bottom">
-            <div class="footer-container">
-                <div class="footer-bottom-content">
-                    <p class="copyright">&copy; 2026 O'watch. Tous droits réservés.</p>
-                    <div class="footer-bottom-links">
-                        <a href="#">Mentions Légales</a>
-                        <span class="separator">|</span>
-                        <a href="#">CGV</a>
-                        <span class="separator">|</span>
-                        <a href="#">Politique de Confidentialité</a>
-                    </div>
+    <!-- Footer Bottom : Copyright -->
+    <div class="footer-bottom">
+        <div class="footer-container">
+            <div class="footer-bottom-content">
+                <p class="copyright">&copy; 2026 O'watch. Tous droits réservés. Conçu par Scalethink.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Plan du Site</a>
+                    <span class="separator">|</span>
+                    <a href="#">Accessibilité</a>
+                    <span class="separator">|</span>
+                    <a href="#">Recrutement</a>
+                    <span class="separator">|</span>
+                    <a href="#">Partenaires</a>
                 </div>
             </div>
         </div>
-    </footer>
-
+    </div>
+</footer>
+<script>
+    const CART_COUNT_URL = "{% url 'panier:count' %}";
+</script>
     <script src="{% static 'js/index.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>

@@ -116,13 +116,13 @@ class Montre(models.Model):
     # Prix
     prix = models.DecimalField(
         max_digits=10,
-        decimal_places=2,
+        decimal_places=0,
         validators=[MinValueValidator(0)],
-        help_text="Prix actuel en euros"
+        help_text="Prix actuel en fcfa"
     )
     prix_barre = models.DecimalField(
         max_digits=10,
-        decimal_places=2,
+        decimal_places=0,
         null=True,
         blank=True,
         validators=[MinValueValidator(0)],

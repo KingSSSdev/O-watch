@@ -71,7 +71,7 @@ function updateBannerCarousel() {
     const offset = -currentSlide * 100;
     container.style.transform = `translateX(${offset}%)`;
   } else {
-    const offset = -currentSlide * 92;
+    const offset = -currentSlide * 75;
     container.style.transform = `translateX(${offset}%)`;
   }
   
@@ -149,3 +149,33 @@ if (burgerMenu && navList) {
     });
   });
 }
+
+// // Mettre à jour le compteur du panier
+
+// function updateCartCount() {
+//     fetch(CART_COUNT_URL)
+//         .then(response => response.json())
+//         .then(data => {
+//             document.getElementById('cart-count').textContent = data.count;
+//         });
+// }
+
+// // Mettre à jour au chargement de la page
+// updateCartCount();
+
+function updateCartCount() {
+    fetch(CART_COUNT_URL)
+        .then(response => {
+            if (!response.ok) throw new Error("Erreur serveur");
+            return response.json();
+        })
+        .then(data => {
+            const el = document.getElementById('cart-count');
+            if (el) el.textContent = data.count;
+        })
+        .catch(error => {
+            console.error("Erreur panier :", error);
+        });
+}
+
+document.addEventListener("DOMContentLoaded", updateCartCount);

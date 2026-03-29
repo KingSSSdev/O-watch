@@ -5,7 +5,7 @@ from django.utils import timezone
 
 # Create your views here
 
-def home(request):
+def index(request):
     Hero = imageHero.objects.all().order_by('position')[:3]
 
     now = timezone.now()
@@ -24,4 +24,4 @@ def home(request):
                 , 'montres': montres
                 }
 
-    return render(request,context=context,template_name= 'index.html')
+    return render(request, 'index.html', context)

@@ -17,33 +17,38 @@
     <header class="mon-header">
         <nav class="nav-bar">
             <div class="Responsive-nav">
-                <button class="burger-menu" aria-label="Toggle menu">
-                    <span></span>
-                    <span id="minus"></span>
-                    <span></span>
-                </button>
-                <div class="search">
-                    <input type="text" class="search-input" placeholder="Rechercher une montre...">
-                    <button class="search-btn">
-                        <SVG width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </SVG>
+                <div class="nav-left">
+                    <button class="burger-menu" aria-label="Toggle menu">
+                        <span></span>
+                        <span id="minus"></span>
+                        <span></span>
                     </button>
+                    <div class="search">
+                        <input type="text" class="search-input" placeholder="Rechercher une montre...">
+                        <button class="search-btn">
+                            <SVG width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </SVG>
+                        </button>
+                    </div>
                 </div>
-                <a class="logo" href="#">
+                <a class="logo" href="{% url 'annonces:index' %}">
                     <img src="{% static 'images/logo_heroe.png' %}" alt="" class="image-logo">
                     <p class="logo-titre">L'art de réeinventé le temps</p>
                 </a>
                 <!-- Menu burger button -->
                 <ul class="nav-list">
-                    <li class="nav-item">
+                    <li class="nav-item small-screen">
                         <a href="#" class="login-button">
-                            <i class="fas fa-user-circle"></i>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
                             Se connecter
                         </a>
                     </li>
-                    <li class="nav-item"><a href="#">Accueil</a></li>
+                    <li class="nav-item"><a href="{% url 'annonces:index' %}">Accueil</a></li>
                     <li class="nav-item">
                         <div class="menu-collection">
                             <label class="collection-title">
@@ -59,23 +64,42 @@
                     <li class="nav-item"><a href="#">À propos</a></li>
                     <li class="nav-item"><a href="#">Contact</a></li>
                 </ul>
-                <div class="cart-icon">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2">
-        <!-- exemple de chariot -->
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-    </svg>
-    <span class="cart-count">0</span>
-</div>
+                <div class="nav-right">
+                    <div class="cart-icon">
+                        <a href="{% url 'panier:voir_panier' %}" style="text-decoration:none; color:black ;cursor:pointer;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <!-- exemple de chariot -->
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span id="cart-count" class="cart-count">
+                                {% if panier %}
+                                    {{ panier.get_nombre_articles }}
+                                {% else %}
+                                    0
+                                {% endif %}
+                            </span>
+                        </a>
+                    </div>
+                    <div class="nav-item big-screen">
+                        <a href="#" class="login-button">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <p>Se connecter ou s'incrire</p>
+                        </a>
+                    </div>
+                </div>
             </div>
         </nav>
         <div class="hero">
             <div class="hero-texte">
                 <h1>L'élégance à votre poignet</h1>
                 <p>L'art de redefinir le temps de controller son temps de la plus belle de manière possible pour des personnes de qualités</p>
-                <a href="#" class="cta-button">Découvrir</a>
+                <a href="{% url 'montres:liste' %}" class="cta-button">Découvrir</a>
             </div>
             <div class="hero-images">
                 <div class="carousel-circle" id="carousel-circle">
@@ -102,64 +126,64 @@
         <div class="banner-carousel">
             <div class="carousel-container" id="carousel-container">
                 <!-- Slide 1 -->
-                 <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                 <a href="{% url 'montres:liste' %}"  rel="noopener noreferrer" class="lien-slide">
                     <div class="banner-slide">
-                        <img src="../static/images/image nerf grok.jpeg" alt="Montre Femme">
+                        <img src="{% static 'images/image nerf grok.jpeg' %}" alt="Montre Femme">
                         <div class="banner-content">
                             <div class="banner-badge">Vente Flash</div>
                             <h3 class="banner-title">Collection Premium<br>-50% Aujourd'hui</h3>
                             <p class="banner-description">Découvrez notre sélection exclusive de montres de luxe à prix réduits. Offre limitée dans le temps.</p>
-                            <a href="#" class="banner-cta">Acheter Maintenant</a>
+                            <a href="{% url 'montres:liste' %}" class="banner-cta">Acheter Maintenant</a>
                         </div>
                     </div>
                 </a>
 
                 <!-- Slide 2 -->
-                 <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                 <a href="{% url 'montres:liste' %}"  rel="noopener noreferrer" class="lien-slide">
                     <div class="banner-slide">
-                        <img src="../static/images/714nXcV9mUL._SX855_.jpg" alt="Montre Femme">
+                        <img src="{% static 'images/714nXcV9mUL._SX855_.jpg' %}" alt="Montre Femme">
                         <div class="banner-content">
                             <div class="banner-badge">Nouveauté</div>
                             <h3 class="banner-title">Montres Sport<br>Edition 2026</h3>
                             <p class="banner-description">Performance et style réunis dans notre nouvelle collection sportive. Étanchéité garantie 300m.</p>
-                            <a href="#" class="banner-cta">Découvrir</a>
+                            <a href="{% url 'montres:liste' %}" class="banner-cta">Découvrir</a>
                         </div>
                     </div>
                 </a>
 
                 <!-- Slide 3 -->
-                <a href="http://"  rel="noopener noreferrer" class="lien-slide">
+                <a href="{% url 'montres:liste' %}"  rel="noopener noreferrer" class="lien-slide">
                     <div class="banner-slide">
-                        <img src="../static/images/plp-merchandize-pdp-carrera-date-WBN231D.BA0001-valentinesday.webp" alt="Montre Femme">
+                        <img src="{% static 'images/plp-merchandize-pdp-carrera-date-WBN231D.BA0001-valentinesday.webp' %}" alt="Montre Femme">
                         <div class="banner-content">
                             <div class="banner-badge">Édition Limitée</div>
                             <h3 class="banner-title">Automatiques<br>Suisses</h3>
                             <p class="banner-description">Mouvement automatique manufacture avec réserve de marche 72h. Seulement 500 exemplaires.</p>
-                            <a href="#" class="banner-cta">Voir la Collection</a>
+                            <a href="{% url 'montres:liste' %}" class="banner-cta">Voir la Collection</a>
                         </div>
                     </div>
                 </a>
                 <!-- Slide 5 -->
-                <a href="http://" target="_blank" rel="noopener noreferrer"class="lien-slide" >
+                <a href="{% url 'montres:liste' %}" target="_blank" rel="noopener noreferrer"class="lien-slide" >
                     <div class="banner-slide">
-                        <img src="HTTPS://images.unsplash.com/photo-1526045431048-f857369baa09?w=1920&h=800&fit=crop" alt="Montre Automatique">
+                        <img src="https://images.unsplash.com/photo-1526045431048-f857369baa09?w=1920&h=800&fit=crop" alt="Montre Automatique">
                         <div class="banner-content">
                             <div class="banner-badge">Best Seller</div>
                             <h3 class="banner-title">Collection<br>Féminine</h3>
                             <p class="banner-description">Élégance et sophistication pour sublimer votre poignet. Cristaux Swarovski et finitions or rose.</p>
-                            <a href="#" class="banner-cta">Explorer</a>
+                            <a href="{% url 'montres:liste' %}" class="banner-cta">Explorer</a>
                         </div>
                     </div>
                 </a>
                 <!-- Slide 6 -->
-                <a href="http://" target="_blank" rel="noopener noreferrer" class="lien-slide">
+                <a href="{% url 'montres:liste' %}" target="_blank" rel="noopener noreferrer" class="lien-slide">
                     <div class="banner-slide">
-                        <img src="../static/images/42b141bfceea67484f5224d36a8197fe.jpg" alt="Montre Femme">
+                        <img src="{% static 'images/42b141bfceea67484f5224d36a8197fe.jpg' %}" alt="Montre Femme">
                         <div class="banner-content">
                             <div class="banner-badge">Best Seller</div>
                             <h3 class="banner-title">Collection<br>Féminine</h3>
                             <p class="banner-description">Élégance et sophistication pour sublimer votre poignet. Cristaux Swarovski et finitions or rose.</p>
-                            <a href="#" class="banner-cta">Explorer</a>
+                            <a href="{% url 'montres:liste' %}" class="banner-cta">Explorer</a>
                         </div>
                     </div>
                 </a>
@@ -230,45 +254,46 @@
     
     <div class="montres-grid">
         {% for montre in montres %}
-        <div class="montre-card">
-            <div class="montre-image">
-                <img src="{{ montre.image_principale.url }}" alt="{{ montre.nom }}">
-                
-                <!-- Badge selon le statut -->
-                {% if montre.statut == 'nouveau' %}
-                    <div class="badge-montre badge-nouveau">Nouveau</div>
-                {% elif montre.statut == 'best_seller' %}
-                    <div class="badge-montre badge-best">Best Seller</div>
-                {% elif montre.statut == 'edition_limitee' %}
-                    <div class="badge-montre badge-limite">Édition Limitée</div>
-                {% elif montre.statut == 'promo' %}
-                    <div class="badge-montre badge-promo">Promo</div>
-                {% endif %}
+        <a href="{% url 'montres:detail' montre.reference %}" class="montre-card-link">
+            <div class="montre-card">
+                <div class="montre-image">
+                    <img src="{{ montre.image_principale.url }}" alt="{{ montre.nom }}">
+                    
+                    <!-- Badge selon le statut -->
+                    {% if montre.statut == 'nouveau' %}
+                        <div class="badge-montre badge-nouveau">Nouveau</div>
+                    {% elif montre.statut == 'best_seller' %}
+                        <div class="badge-montre badge-best">Best Seller</div>
+                    {% elif montre.statut == 'edition_limitee' %}
+                        <div class="badge-montre badge-limite">Édition Limitée</div>
+                    {% elif montre.statut == 'promo' %}
+                        <div class="badge-montre badge-promo">Promo</div>
+                    {% endif %}
 
-                <!-- Badge réduction -->
-                {% if montre.prix_barre and montre.prix_barre > montre.prix %}
-                    <div class="badge-reduction">-{{ montre.pourcentage_reduction }}%</div>
-                {% endif %}
-            </div>
+                    <!-- Badge réduction -->
+                    {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                        <div class="badge-reduction">-{{ montre.pourcentage_reduction }}%</div>
+                    {% endif %}
+                </div>
 
-            <div class="montre-info">
-                <div class="montre-categorie">{{ montre.categorie.nom }}</div>
-                <h3 class="montre-nom">{{ montre.nom }}</h3>
-                <p class="montre-description">{{ montre.description_courte|truncatewords:10 }}</p>
-                
-                <div class="montre-footer">
-                    <div class="montre-prix">
-                        {% if montre.prix_barre and montre.prix_barre > montre.prix %}
-                            <span class="prix-barre">{{ montre.prix_barre }} FCFA</span>
-                            <span class="prix-actuel">{{ montre.prix }} FCFA</span>
-                        {% else %}
-                            <span class="prix-actuel">{{ montre.prix }} FCFA</span>
-                        {% endif %}
+                <div class="montre-info">
+                    <div class="montre-categorie">{{ montre.categorie.nom }}</div>
+                    <h3 class="montre-nom">{{ montre.nom }}</h3>
+                    <p class="montre-description">{{ montre.description_courte|truncatewords:10 }}</p>
+                    
+                    <div class="montre-footer">
+                        <div class="montre-prix">
+                            {% if montre.prix_barre and montre.prix_barre > montre.prix %}
+                                <span class="prix-barre">{{ montre.prix_barre }} FCFA</span>
+                                <span class="prix-actuel">{{ montre.prix }} FCFA</span>
+                            {% else %}
+                                <span class="prix-actuel">{{ montre.prix }} FCFA</span>
+                            {% endif %}
+                        </div>
                     </div>
-                    <a href="{% url 'montres:detail' montre.reference %}" class="btn-voir">Voir</a>
                 </div>
             </div>
-        </div>
+        </a>
         {% empty %}
         <div class="no-montres">
             <p>Aucune montre disponible pour le moment.</p>
@@ -518,4 +543,29 @@
     
 </body>
 <script src="{% static 'JS/index.JS' %}"></script>
+<script>
+  // Mettre à jour le compteur du panier
+function updateCartCount() {
+    fetch('/panier/count/')
+        .then(response => response.json())
+        .then(data => {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                cartCount.textContent = data.count;
+                if (data.count > 0) {
+                    cartCount.style.display = 'flex';
+                } else {
+                    cartCount.style.display = 'none';
+                }
+            }
+        })
+        .catch(error => console.error('Erreur compteur panier:', error));
+}
+
+// Mettre à jour au chargement
+document.addEventListener("DOMContentLoaded", () => {
+    updateCartCount();
+});
+
+</script>
 </HTML>

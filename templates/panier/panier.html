@@ -1,0 +1,479 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mon Panier - O'watch{% endblock %}
+
+{% block content %}
+<section class="panier-section">
+    <div class="panier-container">
+        <h1 class="panier-title">
+            Mon Panier
+            <i class="fas fa-shopping-cart"></i>
+        </h1>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if lignes %}
+        <div class="panier-content">
+            <!-- Liste des articles -->
+            <div class="panier-items">
+                {% for ligne in lignes %}
+                <div class="panier-item">
+                    <div class="item-image">
+                        <img src="{{ ligne.montre.image_principale.url }}" alt="{{ ligne.montre.nom }}">
+                    </div>
+
+                    <div class="item-details">
+                        <h3 class="item-name">{{ ligne.montre.nom }}</h3>
+                        <p class="item-ref">Réf: {{ ligne.montre.reference }}</p>
+                        <p class="item-price-unit">{{ ligne.montre.prix }}F l'unité</p>
+                    </div>
+
+                    <div class="item-quantity">
+                        <form method="post" action="{% url 'panier:modifier' ligne.id %}" class="quantity-form">
+                            {% csrf_token %}
+                            <button type="" name="action" value="diminuer" class="qty-btn">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="qty-number">{{ ligne.quantite }}</span>
+                            <button type="" name="action" value="augmenter" class="qty-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="item-total">
+                        <p class="item-price-total">{{ ligne.get_total }}F</p>
+                    </div>
+
+                    <div class="item-remove">
+                        <form method="post" action="{% url 'panier:supprimer' ligne.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="remove-btn" title="Supprimer">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Résumé du panier -->
+            <div class="panier-summary">
+                <h2>Résumé</h2>
+
+                <div class="summary-line">
+                    <span>Articles ({{ panier.get_nombre_articles }})</span>
+                    <span>{{ panier.get_total }}FCFA</span>
+                </div>
+
+                <div class="summary-line">
+                    <span>Livraison</span>
+                    <span class="free">Gratuite</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>{{ panier.get_total }}FCFA</span>
+                </div>
+
+                <a href="#" class="btn-checkout">Passer la commande</a>
+
+                <a href="{% url 'montres:liste' %}" class="btn-continue">Continuer mes achats</a>
+
+                <form method="post" action="{% url 'panier:vider' %}" class="vider-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-vider" onclick="return confirm('Êtes-vous sûr de vouloir vider le panier ?')">
+                        Vider le panier
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Panier vide -->
+        <div class="panier-vide">
+            <i class="fas fa-shopping-cart"></i>
+            <h2>Votre panier est vide</h2>
+            <p>Découvrez notre collection de montres d'exception</p>
+            <a href="{% url 'montres:liste' %}" class="btn-shop">Voir la collection</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.panier-section {
+    padding: 3rem 0.2rem;
+    background: #f5f5f5;
+    min-height: 60vh;
+}
+
+.panier-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.panier-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    color: #0f0f0f;
+}
+
+/* Messages */
+.messages {
+    margin-bottom: 2rem;
+}
+
+.alert {
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #10b981;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #ef4444;
+}
+
+/* Contenu du panier */
+.panier-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+}
+
+/* Liste des articles */
+.panier-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panier-item {
+    background: white;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 120px 1fr 150px 100px 50px;
+    gap: 1.5rem;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.item-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-details h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.item-ref {
+    color: #737373;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-price-unit {
+    color: #6366f1;
+    font-weight: 600;
+}
+
+/* Quantité */
+.quantity-form {
+    display: flex;
+    width:60px;
+    align-items: center;
+    gap: 0.2rem;
+    background: #f5f5f5;
+    padding: 0.2rem;
+    border-radius: 15px;
+}
+
+.qty-btn {
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover {
+    background: #6366f1;
+    color: white;
+}
+
+.qty-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* Total */
+.item-price-total {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0f0f0f;
+}
+
+/* Supprimer */
+.remove-btn {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.remove-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* Résumé */
+.panier-summary {
+    background: white;
+    padding: 1rem;
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.panier-summary h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: #737373;
+}
+
+.summary-line .free {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #e5e5e5;
+    margin: 1.5rem 0;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+}
+
+.btn-checkout {
+    display: block;
+    width: 100%;
+    padding: 1.2rem;
+    background: #6366f1;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-checkout:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.btn-continue {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: white;
+    color: #6366f1;
+    text-align: center;
+    border: 2px solid #6366f1;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.btn-continue:hover {
+    background: #f0f0ff;
+}
+
+.btn-vider {
+    width: 100%;
+    padding: 0.8rem;
+    background: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-vider:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* Panier vide */
+.panier-vide {
+    text-align: center;
+    padding: 5rem 2rem;
+    background: white;
+    border-radius: 12px;
+}
+
+.panier-vide i {
+    font-size: 5rem;
+    color: #e5e5e5;
+    margin-bottom: 1.5rem;
+}
+
+.panier-vide h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.panier-vide p {
+    color: #737373;
+    margin-bottom: 2rem;
+}
+
+.btn-shop {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: #6366f1;
+    color: white;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.btn-shop:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+ @media (max-width: 768px) {
+    .panier-title {
+    padding-left:1.5rem;
+    font-size: 1.5rem;
+}
+  .panier-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .panier-item {
+    grid-template-columns: 80px 0.9fr 40px 70px 25px;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+   .item-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .item-details h3 {
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+.quantity-form {
+    display:flex;
+    flex-direction:column;
+    width:40px;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    border-radius: 15px;
+}
+  
+  .item-ref {
+    font-size: 0.8rem;
+  }
+
+  .item-price-unit {
+    font-size: 0.8rem;
+  }
+
+  .item-price-total {
+    font-size: 1rem;
+  }
+  .qty-btn {
+    width: 18px;
+    height: 18px;
+  }
+
+  .qty-number {
+    font-size: 0.8rem;
+  }
+
+  .remove-btn {
+    width: 30px;
+    height: 30px;
+  }
+  .panier-summary {
+    position: static;
+    margin: 1rem;
+  }
+
+}
+
+</style>
+{% endblock %}
